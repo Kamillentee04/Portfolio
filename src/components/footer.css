@@ -1,86 +1,29 @@
-/* ── Footer ────────────────────────────────────────────────── */
+.footer { margin-top: var(--section-y); color: var(--ink-soft); }
 
-.footer {
-  margin-top: var(--section-y);
-  background: var(--dark);
-  color: var(--ink-invert);
-}
+.footer-row { display: flex; flex-wrap: wrap; gap: 4px 22px; }
 
-.footer-inner {
-  display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr;
-  gap: var(--s-7);
-  padding-top: var(--s-8);
-  padding-bottom: var(--s-7);
-}
-
-.footer-name {
-  font-family: var(--font-heading);
-  font-weight: 800;
-  font-size: 22px;
-  letter-spacing: -0.01em;
-  margin: 0 0 var(--s-2);
-}
-
-.footer-tagline {
-  margin: 0 0 var(--s-5);
-  font-size: 15px;
-  color: var(--ink-invert-soft);
-  max-width: 34ch;
-}
-
-.footer-cta { align-self: flex-start; }
-
-.footer-nav {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--s-1);
-  font-size: 15px;
-}
-
-.footer-col-title {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-  margin: 0 0 var(--s-1);
-}
-
-.footer-nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 40px;
-  color: var(--ink-invert);
+.footer-row a,
+.footer-row button {
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
   transition: color 0.15s ease;
 }
-.footer-nav a:hover { color: var(--lime); }
+.footer-row a:hover,
+.footer-row button:hover { color: var(--lime); }
 
 .footer-base {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--s-3) var(--s-5);
   justify-content: space-between;
-  padding-top: var(--s-5);
-  padding-bottom: calc(var(--s-5) + env(safe-area-inset-bottom));
-  border-top: 1px solid var(--line-invert);
-  font-size: 13px;
+  gap: 4px 24px;
+  padding-top: var(--s-4);
+  padding-bottom: calc(var(--s-6) + env(safe-area-inset-bottom));
+  font-size: 12px;
   color: var(--ink-faint);
 }
-
 .footer-base p { margin: 0; }
-
-@media (max-width: 860px) {
-  .footer-inner {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--s-6);
-    padding-top: var(--s-7);
-  }
-  .footer-lead { grid-column: 1 / -1; }
-}
-
-@media (max-width: 520px) {
-  .footer-inner { grid-template-columns: 1fr; }
-  .footer-cta { width: 100%; }
-}

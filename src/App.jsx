@@ -2,11 +2,11 @@ import { useEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import Nav from './components/Nav.jsx'
 import Footer from './components/Footer.jsx'
-import ContactModal from './components/ContactModal.jsx'
-import { ContactProvider } from './context/ContactContext.jsx'
+import BlobBackground from './components/BlobBackground.jsx'
 import { useLang } from './i18n/LanguageContext.jsx'
 import Home from './pages/Home.jsx'
 import About from './pages/About.jsx'
+import Contact from './pages/Contact.jsx'
 import FunPost from './pages/FunPost.jsx'
 import Projects from './pages/Projects.jsx'
 import Fun from './pages/Fun.jsx'
@@ -36,7 +36,8 @@ export default function App() {
   const { t } = useLang()
 
   return (
-    <ContactProvider>
+    <>
+      <BlobBackground />
       <a href="#main" className="skip-link">{t('common.skipToContent')}</a>
       <Nav />
       <main id="main">
@@ -47,12 +48,12 @@ export default function App() {
           <Route path="/fun" element={<Fun />} />
           <Route path="/fun/:id" element={<FunPost />} />
           <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
           <Route path="/case/:slug" element={<CaseStudy />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Footer />
-      <ContactModal />
-    </ContactProvider>
+    </>
   )
 }

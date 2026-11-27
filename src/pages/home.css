@@ -1,7 +1,7 @@
 /* ── Главная ───────────────────────────────────────────────── */
 
 /* Фон сплошной, без градиентов и свечения */
-.hero { background: var(--paper); }
+.hero { background: transparent; }
 
 .hero-inner {
   padding-top: clamp(48px, 7vw, 88px);
@@ -147,7 +147,7 @@
   flex-direction: column;
   gap: var(--s-3);
   padding-top: var(--s-5);
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid var(--accent-fill);
 }
 
 .process-num {

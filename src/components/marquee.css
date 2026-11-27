@@ -1,0 +1,45 @@
+.marquee {
+  overflow: hidden;
+  padding: clamp(14px, 2vw, 24px) 0;
+  border-block: 1px solid var(--line);
+  background: rgba(13, 11, 31, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-run 40s linear infinite;
+}
+
+.marquee-group { display: flex; flex: none; }
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  font-size: clamp(28px, 4.6vw, 60px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+/* Лаймовая точка между словами */
+.marquee-item::after {
+  content: '';
+  width: 0.22em;
+  height: 0.22em;
+  margin: 0 0.8em;
+  border-radius: 50%;
+  background: var(--lime);
+}
+
+@keyframes marquee-run {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}

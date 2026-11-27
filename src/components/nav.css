@@ -1,144 +1,131 @@
-/* ── Шапка ─────────────────────────────────────────────────── */
+/* ── Навигация в духе rachelchen.tech ───────────────────────── */
 
-.nav {
-  position: sticky;
-  top: 0;
+.nav-name {
+  position: fixed;
+  top: 18px;
+  left: 16px;
   z-index: 60;
-  background: var(--paper);
-  /* Никакой линии под меню — только мягкая тень после прокрутки */
-  transition: box-shadow 0.2s ease, background 0.2s ease;
-}
-
-.nav-scrolled {
-  box-shadow: 0 6px 20px -12px rgba(19, 18, 42, 0.35);
-  background: rgba(244, 242, 251, 0.88);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-.nav-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-4);
-  height: 72px;
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: 0 var(--gutter);
-}
-
-/* Логотип */
-.nav-logo { display: flex; align-items: center; gap: var(--s-3); min-width: 0; }
-
-.nav-logo-mark {
-  flex: none;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center top; /* чтобы в кадр попадало лицо, а не макушка */
-  border: 1px solid var(--line-strong);
-}
-
-.nav-logo-text { display: flex; flex-direction: column; min-width: 0; }
-
-.nav-logo-name {
-  font-family: var(--font-heading);
-  font-weight: 800;
-  font-size: 15px;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-.nav-logo-role {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-  line-height: 1.4;
-}
-
-/* Десктопное меню */
-.nav-desktop {
-  display: flex;
-  align-items: center;
-  gap: var(--s-6);
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.nav-desktop a {
+  font-size: 13px;
+  font-weight: 500;
   color: var(--ink-soft);
   transition: color 0.15s ease;
 }
-.nav-desktop a:hover { color: var(--ink); }
+.nav-name:hover { color: var(--ink); }
 
-/* Кнопка-бургер */
-.nav-burger {
-  display: none;
-  position: relative;
-  width: 46px;
-  height: 46px;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--line-strong);
-  border-radius: 14px;
-  background: var(--paper-raised);
-  transition: background 0.15s ease, border-color 0.15s ease;
-}
+.nav-top-right { position: fixed; top: 12px; right: 16px; z-index: 60; }
 
-.nav-burger:hover { border-color: var(--ink); }
-
-.nav-burger span {
-  position: absolute;
-  left: 50%;
-  width: 18px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--ink);
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.nav-burger span:nth-child(1) { transform: translate(-50%, -4px); }
-.nav-burger span:nth-child(2) { transform: translate(-50%, 4px); }
-
-.nav-burger.is-open { background: var(--accent); border-color: var(--accent); }
-.nav-burger.is-open span { background: #fff; }
-.nav-burger.is-open span:nth-child(1) { transform: translate(-50%, 0) rotate(45deg); }
-.nav-burger.is-open span:nth-child(2) { transform: translate(-50%, 0) rotate(-45deg); }
-
-/* Затемнение фона */
-.nav-scrim {
+/* Вертикальное меню слева; активный пункт — лаймовый с квадратиком */
+.rail {
   position: fixed;
-  inset: 0;
-  z-index: 55;
-  background: rgba(19, 18, 42, 0.4);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.2s ease, visibility 0.2s ease;
-}
-.nav-scrim.is-visible { opacity: 1; visibility: visible; }
-
-@media (min-width: 861px) {
-  .nav-scrim { display: none; }
+  left: 16px;
+  top: clamp(110px, 24vh, 190px);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
 }
 
-/* Мобильное меню */
+.rail-link {
+  position: relative;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  color: var(--ink-faint);
+  transition: color 0.15s ease;
+}
+.rail-link:hover { color: var(--ink); }
+.rail-link.is-active { color: var(--lime); }
+.rail-link.is-active::before {
+  content: '';
+  position: absolute;
+  left: -10px;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin-top: -2px;
+  background: var(--lime);
+}
+
+.nav-mobile-controls { display: none; }
+.nav-scrim { display: none; }
 .nav-mobile { display: none; }
 
+/* ── Телефон: верхняя панель и бургер ──────────────────────── */
 @media (max-width: 860px) {
-  .nav-desktop { display: none; }
-  .nav-burger { display: flex; }
+  .nav::before {
+    content: '';
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 60px;
+    z-index: 59;
+    background: rgba(13, 11, 31, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
 
-  .nav-inner { height: 64px; }
-  .nav-logo-role { display: none; }
+  .rail, .nav-top-right { display: none; }
+
+  .nav-name { top: 20px; font-size: 14px; }
+
+  .nav-mobile-controls {
+    position: fixed;
+    top: 7px;
+    right: 12px;
+    z-index: 61;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-burger {
+    position: relative;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    background: var(--paper-raised);
+  }
+
+  .nav-burger span {
+    position: absolute;
+    left: 50%;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--ink);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .nav-burger span:nth-child(1) { transform: translate(-50%, -4px); }
+  .nav-burger span:nth-child(2) { transform: translate(-50%, 4px); }
+  .nav-burger.is-open { background: var(--accent-fill); border-color: var(--accent-fill); }
+  .nav-burger.is-open span { background: #fff; }
+  .nav-burger.is-open span:nth-child(1) { transform: translate(-50%, 0) rotate(45deg); }
+  .nav-burger.is-open span:nth-child(2) { transform: translate(-50%, 0) rotate(-45deg); }
+
+  .nav-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: rgba(5, 4, 14, 0.62);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+  }
+  .nav-scrim.is-visible { opacity: 1; visibility: visible; }
 
   .nav-mobile {
     position: fixed;
-    top: 64px;
+    top: 60px;
     left: 0;
     right: 0;
     z-index: 58;
@@ -147,58 +134,30 @@
     gap: var(--s-1);
     padding: var(--s-3) var(--gutter) calc(var(--s-5) + env(safe-area-inset-bottom));
     background: var(--paper-raised);
-    box-shadow: 0 16px 40px rgba(19, 18, 42, 0.14);
-
+    border-bottom: 1px solid var(--line-strong);
+    box-shadow: 0 16px 40px rgba(3, 2, 12, 0.6);
     transform: translateY(-8px);
     opacity: 0;
     visibility: hidden;
-    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                opacity 0.18s ease, visibility 0.18s ease;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease, visibility 0.18s ease;
   }
-
   .nav-mobile.is-open { transform: none; opacity: 1; visibility: visible; }
 
-  /* Без разделительных линий — только отступы и подсветка при нажатии */
   .nav-mobile a {
     padding: 14px 12px;
     border-radius: 12px;
     font-size: 17px;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--ink);
   }
-  .nav-mobile a:active { background: var(--paper-sunken); }
-
-  .nav-mobile-cta {
-    margin-top: var(--s-3);
-    width: 100%;
-    min-height: 52px;
-    font-size: 16px;
+  .nav-mobile a:active { background: var(--accent-soft); }
+  .nav-mobile a.nav-mobile-cta {
+    padding: 0 24px;
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    color: var(--dark);
   }
-}
+  .nav-mobile a.nav-mobile-cta:active { background: var(--lime-dark); }
 
-@media (max-width: 380px) {
-  .nav-logo-name { font-size: 14px; }
-  .nav-logo-mark { width: 34px; height: 34px; border-radius: 50%; }
-}
-/* ── Правый блок шапки: переключатель языка + бургер ────────── */
-
-.nav-mobile-controls {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex: none;
-}
-
-/* На десктопе переключатель живёт внутри .nav-desktop,
-   поэтому компактный дубль рядом с бургером скрыт */
-.nav-mobile-controls .lang-switch { display: none; }
-
-.nav-mobile-lang {
-  display: flex;
-  justify-content: center;
-  padding: var(--s-3) 12px var(--s-1);
-}
-
-@media (max-width: 860px) {
-  .nav-mobile-controls .lang-switch { display: inline-flex; }
+  .nav-mobile-cta { margin-top: var(--s-3); width: 100%; min-height: 52px; font-size: 16px; }
 }

@@ -19,12 +19,12 @@
 export const FUN_CATEGORIES = ['all', 'hackathon', 'work', 'code', 'design']
 
 export const TONES = {
-  lavender: '#d3d0f7',
-  mint: '#c6e8d8',
-  peach: '#f9d9c9',
-  sky: '#cfe1f7',
-  lilac: '#e5cff0',
-  sand: '#f1e6c6',
+  lavender: '#2A2358',
+  mint: '#16382F',
+  peach: '#3B2531',
+  sky: '#1C2D50',
+  lilac: '#3A2456',
+  sand: '#33311F',
 }
 
 const ru = [

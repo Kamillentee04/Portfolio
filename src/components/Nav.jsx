@@ -1,29 +1,19 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { getContacts } from '../data/contacts.js'
-import { useContact } from '../context/ContactContext.jsx'
 import { useLang } from '../i18n/LanguageContext.jsx'
 import LangSwitch from './LangSwitch.jsx'
 import './nav.css'
 
+/* Имя сверху слева, язык сверху справа, вертикальное меню слева.
+   На телефоне — тонкая верхняя панель с бургером. */
 export default function Nav() {
   const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-  const { openContact } = useContact()
   const { pathname } = useLocation()
   const { lang, t } = useLang()
   const contacts = getContacts(lang)
 
-  /* Меню закрывается при переходе на другую страницу */
   useEffect(() => { setOpen(false) }, [pathname])
-
-  /* Тень появляется только когда страница прокручена */
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
 
   /* Фон не скроллится под открытым меню */
   useEffect(() => {
@@ -39,77 +29,52 @@ export default function Nav() {
 
   const close = () => setOpen(false)
 
-  const handleWrite = () => {
-    close()
-    openContact()
-  }
+  const links = [
+    { to: '/', label: t('nav.cases'), active: pathname === '/' || pathname.startsWith('/case') },
+    { to: '/fun', label: t('nav.fun'), active: pathname.startsWith('/fun') },
+    { to: '/about', label: t('nav.about'), active: pathname === '/about' },
+  ]
 
   return (
     <>
-      <header className={`nav ${scrolled ? 'nav-scrolled' : ''}`}>
-        <div className="nav-inner">
-          <Link to="/" className="nav-logo" onClick={close}>
-            <img
-              className="nav-logo-mark"
-              src="/case-images/avatar.jpg"
-              alt=""
-              aria-hidden="true"
-            />
-            <span className="nav-logo-text">
-              <span className="nav-logo-name">{contacts.name}</span>
-              <span className="nav-logo-role">{contacts.role}</span>
-            </span>
-          </Link>
+      <header className="nav">
+        <Link to="/" className="nav-name" onClick={close}>{contacts.name}</Link>
 
-          <nav className="nav-desktop" aria-label={t('nav.main')}>
-            <a href="/#work">{t('nav.cases')}</a>
-            <Link to="/fun">{t('nav.fun')}</Link>
-            <Link to="/about">{t('nav.about')}</Link>
-            <a href={contacts.resume} target="_blank" rel="noreferrer">{t('nav.resume')}</a>
-            <LangSwitch />
-            <button className="btn btn-primary btn-sm" onClick={openContact}>
-              {t('common.write')}
-            </button>
-          </nav>
+        <div className="nav-top-right"><LangSwitch /></div>
 
-          <div className="nav-mobile-controls">
-            <LangSwitch compact />
-            <button
-              className={`nav-burger ${open ? 'is-open' : ''}`}
-              aria-label={open ? t('nav.closeMenu') : t('nav.openMenu')}
-              aria-expanded={open}
-              aria-controls="mobile-menu"
-              onClick={() => setOpen((v) => !v)}
-            >
-              <span aria-hidden="true" />
-              <span aria-hidden="true" />
-            </button>
-          </div>
+        <div className="nav-mobile-controls">
+          <LangSwitch compact />
+          <button
+            className={`nav-burger ${open ? 'is-open' : ''}`}
+            aria-label={open ? t('nav.closeMenu') : t('nav.openMenu')}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span aria-hidden="true" />
+            <span aria-hidden="true" />
+          </button>
         </div>
       </header>
 
-      <div
-        className={`nav-scrim ${open ? 'is-visible' : ''}`}
-        onClick={close}
-        aria-hidden="true"
-      />
+      <nav className="rail" aria-label={t('nav.main')}>
+        {links.map((l) => (
+          <Link key={l.to} to={l.to} className={`rail-link ${l.active ? 'is-active' : ''}`} aria-current={l.active ? 'page' : undefined}>
+            {l.label}
+          </Link>
+        ))}
+        <a href={contacts.resume} target="_blank" rel="noreferrer" className="rail-link">{t('nav.resume')}</a>
+        <Link to="/contact" className={`rail-link ${pathname === '/contact' ? 'is-active' : ''}`} aria-current={pathname === '/contact' ? 'page' : undefined}>{t('common.write')}</Link>
+      </nav>
 
-      <nav
-        id="mobile-menu"
-        className={`nav-mobile ${open ? 'is-open' : ''}`}
-        aria-label={t('nav.mobile')}
-        aria-hidden={!open}
-      >
-        <a href="/#work" onClick={close}>{t('nav.cases')}</a>
-        <Link to="/fun" onClick={close}>{t('nav.fun')}</Link>
-        <Link to="/about" onClick={close}>{t('nav.about')}</Link>
-        <a href={contacts.resume} target="_blank" rel="noreferrer" onClick={close}>
-          {t('nav.resume')}
-        </a>
+      <div className={`nav-scrim ${open ? 'is-visible' : ''}`} onClick={close} aria-hidden="true" />
 
-        <button className="btn btn-primary nav-mobile-cta" onClick={handleWrite}>
-          {t('common.write')}
-        </button>
+      <nav id="mobile-menu" className={`nav-mobile ${open ? 'is-open' : ''}`} aria-label={t('nav.mobile')} aria-hidden={!open}>
+        {links.map((l) => (
+          <Link key={l.to} to={l.to} onClick={close}>{l.label}</Link>
+        ))}
+        <a href={contacts.resume} target="_blank" rel="noreferrer" onClick={close}>{t('nav.resume')}</a>
+        <Link to="/contact" className="btn btn-primary nav-mobile-cta" onClick={close}>{t('common.write')}</Link>
       </nav>
     </>
   )

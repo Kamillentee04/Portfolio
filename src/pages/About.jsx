@@ -1,11 +1,10 @@
+import { Link } from 'react-router-dom'
 import { getContacts } from '../data/contacts.js'
 import { getAbout, tools } from '../data/about.js'
-import { useContact } from '../context/ContactContext.jsx'
 import { useLang } from '../i18n/LanguageContext.jsx'
 import './about.css'
 
 export default function About() {
-  const { openContact } = useContact()
   const { lang, t } = useLang()
   const contacts = getContacts(lang)
   const data = getAbout(lang)
@@ -19,9 +18,9 @@ export default function About() {
           <p className="about-role">{contacts.role}</p>
           <p className="about-lead">{data.lead}</p>
           <div className="about-actions">
-            <button type="button" className="btn btn-primary" onClick={openContact}>
+            <Link to="/contact" className="btn btn-primary">
               {t('common.writeMe')}
-            </button>
+            </Link>
           </div>
         </div>
       </section>

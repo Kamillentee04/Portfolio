@@ -102,7 +102,7 @@
 .fun-tab:hover { color: var(--ink); }
 
 .fun-tab.is-active {
-  background: var(--accent);
+  background: var(--accent-fill);
   color: #fff;
 }
 
@@ -148,7 +148,7 @@
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(19, 18, 42, 0.38);
+  color: rgba(236, 233, 255, 0.5);
 }
 
 .fun-card-title {

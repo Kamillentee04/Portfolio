@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import CozyRoom from '../components/CozyRoom.jsx'
 import { FUN_CATEGORIES, TONES, getFunPosts } from '../data/funPosts.js'
 import { useLang } from '../i18n/LanguageContext.jsx'
 import './fun.css'
@@ -57,15 +56,6 @@ export default function Fun() {
         <p className="fun-wip">{t('fun.wip')}</p>
         <h1 className="fun-title">{t('fun.title')}</h1>
         <p className="fun-lead">{t('fun.lead')}</p>
-      </section>
-
-      {/* ── Мини-игра ─────────────────────────────────── */}
-      <section className="wrap fun-room-section" aria-labelledby="room-title">
-        <div className="fun-room-head">
-          <h2 id="room-title">{t('fun.roomTitle')}</h2>
-          <p>{t('fun.roomLead')}</p>
-        </div>
-        <CozyRoom />
       </section>
 
       {/* ── Блог ──────────────────────────────────────── */}

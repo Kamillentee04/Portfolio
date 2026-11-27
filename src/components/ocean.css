@@ -1,0 +1,21 @@
+/* Океан на весь экран позади контента. Фон холста совпадает с --paper,
+   поэтому opacity приглушает только ASCII-символы, а не заливку. */
+.ocean {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--paper);
+}
+
+.ocean-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0.55;
+  font-family: 'Geist Mono', ui-monospace, Menlo, Consolas, monospace;
+}

@@ -4,46 +4,53 @@
    поднят на главную, чтобы сайт читался как один продукт.
    ============================================================ */
 :root {
-  /* Поверхности */
-  --paper: #F4F2FB;
-  --paper-raised: #FFFFFF;
-  --paper-sunken: #ECEAF5;
-  --dark: #13122A;
-  --dark-raised: #1F1D3D;
+  color-scheme: dark;
+
+  /* Поверхности: глубокий индиго вместо нейтрального чёрного */
+  --paper: #0D0B1F;
+  --paper-raised: #16132E;
+  --paper-sunken: #110F27;
+  --dark: #080716;
+  --dark-raised: #1D1940;
 
   /* Текст */
-  --ink: #13122A;
-  --ink-soft: #6A6A85;
-  --ink-faint: #9A99AE;
+  --ink: #ECE9FF;
+  --ink-soft: #ADA9D1;
+  --ink-faint: #8782B2;
   --ink-invert: #FFFFFF;
-  --ink-invert-soft: #B9B7D4;
+  --ink-invert-soft: #BDB9E0;
 
   /* Линии */
-  --line: #E6E3F2;
-  --line-strong: #D3CFE8;
-  --line-invert: rgba(255, 255, 255, 0.14);
+  --line: rgba(167, 151, 255, 0.14);
+  --line-strong: rgba(167, 151, 255, 0.28);
+  --line-invert: rgba(255, 255, 255, 0.12);
 
-  /* Акцент */
-  --accent: #5653FE;
-  --accent-dark: #403DD6;
-  --accent-soft: #ECEAFC;
-  --accent-signal: #3DE0F0;
+  /* Фиолетовый: --accent для текста и линий, --accent-fill для заливок под белым текстом */
+  --accent: #A797FF;
+  --accent-fill: #6B57FF;
+  --accent-dark: #5643E6;
+  --accent-soft: rgba(139, 120, 255, 0.16);
+  --accent-signal: #5BE9B1;
 
-  /* Салатовый — акцент для кнопок (Golden Apple) */
+  /* Зелёный: лайм — главный акцент кнопок, мята — вторичный */
   --lime: #B6E600;
-  --lime-dark: #96C400;
+  --lime-dark: #9DCB00;
+  --mint: #5BE9B1;
+
+  /* Подмешанный цвет к паре фиолетовый + зелёный (пятна, градиенты) */
+  --orchid: #E27BFF;
 
   /* Бейджи индустрий */
-  --badge-purple: #5653FE;
-  --badge-blue: #2F6BFF;
-  --badge-green: #1F9D62;
-  --badge-red: #E8484F;
+  --badge-purple: #6B57FF;
+  --badge-blue: #4C7DFF;
+  --badge-green: #5BE9B1;
+  --badge-red: #FF5D6C;
 
   /* Типографика */
-  --font-display: 'Montserrat', -apple-system, sans-serif;
-  --font-heading: 'Montserrat', -apple-system, sans-serif;
-  --font-body: 'Montserrat', -apple-system, sans-serif;
-  --font-mono: 'Montserrat', -apple-system, sans-serif;
+  --font-display: 'Golos Text', -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: 'Golos Text', -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Golos Text', -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Golos Text', -apple-system, 'Segoe UI', sans-serif;
 
   /* Шкала отступов */
   --s-1: 4px;
@@ -67,9 +74,9 @@
   --radius-lg: 24px;
   --radius-pill: 999px;
 
-  --shadow-sm: 0 1px 2px rgba(19, 18, 42, 0.04);
-  --shadow: 0 4px 20px rgba(19, 18, 42, 0.07);
-  --shadow-lg: 0 18px 48px rgba(19, 18, 42, 0.12);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow: 0 8px 28px rgba(3, 2, 12, 0.5);
+  --shadow-lg: 0 24px 64px rgba(3, 2, 12, 0.65);
 }
 
 @media (max-width: 720px) {
@@ -101,8 +108,9 @@ body.is-locked { overflow: hidden; }
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 button { font-family: inherit; cursor: pointer; }
+input, textarea, select { font-family: inherit; }
 
-::selection { background: var(--accent); color: #fff; }
+::selection { background: var(--accent-fill); color: #fff; }
 
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -199,6 +207,12 @@ button { font-family: inherit; cursor: pointer; }
   background: var(--accent);
 }
 
+.eyebrow-live {
+  background: var(--lime);
+  color: var(--dark);
+}
+.eyebrow-live::before { background: var(--dark); }
+
 .tag {
   display: inline-flex;
   align-items: center;
@@ -243,7 +257,7 @@ button { font-family: inherit; cursor: pointer; }
   color: var(--ink);
   border-color: var(--line-strong);
 }
-.btn-ghost:hover { background: var(--paper-raised); border-color: var(--ink); }
+.btn-ghost:hover { background: var(--accent-soft); border-color: var(--accent); }
 
 .btn-invert { background: #fff; color: var(--dark); }
 .btn-invert:hover { background: var(--lime); color: var(--dark); }
@@ -302,7 +316,7 @@ button { font-family: inherit; cursor: pointer; }
   top: -80px;
   transform: translateX(-50%);
   z-index: 200;
-  background: var(--accent);
+  background: var(--accent-fill);
   color: #fff;
   font-weight: 700;
   font-size: 14px;

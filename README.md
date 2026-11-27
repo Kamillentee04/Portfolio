@@ -24,7 +24,7 @@ npm run build    # сборка в dist/
 | `telegramChannelLabel` | `@channel` |
 | `linkedin` | ссылка на профиль |
 
-Эти значения подставляются в шапку, подвал и модальное окно «Написать» —
+Эти значения подставляются в шапку, подвал и страницу «Написать» (`/contact`) —
 править нужно только один файл.
 
 ### 2. Резюме — два файла
@@ -92,35 +92,29 @@ npm run build    # сборка в dist/
 
 ## Страница «Веселье» (`/fun`)
 
-Блог с фильтрами (Все / Хакатоны / Работа / Код / Дизайн-концепты) и
-мини-игрой «Уютная комната». Пока раздел помечен как «В разработке».
+Блог с фильтрами (Все / Хакатоны / Работа / Код / Дизайн-концепты). Пока раздел помечен как «В разработке».
 
 | Что | Где |
 |---|---|
 | Записи блога (RU и EN) | `src/data/funPosts.js` |
-| Тексты страницы и игры | `src/i18n/ui.js` → `fun`, `room` |
+| Тексты страницы | `src/i18n/ui.js` → `fun`, `room` |
 | Страница | `src/pages/Fun.jsx`, `fun.css` |
-| Мини-игра | `src/components/CozyRoom.jsx` |
-| Логика игры (движение, кот, сон) | `src/game/roomEngine.js` |
-| Графика комнаты (рисуется кодом) | `src/game/roomArt.js`, `roomRender.js` |
+| Сетка проектов на главной | `src/components/WorkGrid.jsx`, `workGrid.css` |
+| Меню слева и имя сверху | `src/components/Nav.jsx`, `nav.css` |
+| Фон-пятна за курсором | `src/components/BlobBackground.jsx`, `blobs.css` |
 
 Как добавить запись: скопируйте объект в оба массива (`ru` и `en`) с одним `id`,
 укажите `category` (`hackathon` | `work` | `code` | `design`), обложку положите в
 `public/fun/` и впишите путь в `image`. Уберите `soon: true`, когда запись готова.
 Когда раздел будет готов, уберите бейдж и строку `wipNote` в `Fun.jsx` / `ui.js`.
 
-Управление в игре: WASD или стрелки — ходить, E или Пробел — действие
-(погладить кота, лечь спать, присесть). На телефоне — экранные кнопки.
-
 ## Структура
 
 ```
 src/
-  components/    Nav, Footer, CaseCard, ContactModal, ImageSlot
-  context/       ContactContext — состояние модального окна
+  components/    Nav, Footer, CaseCard, ImageSlot
   data/          contacts.js (контакты), caseStudies.js (кейсы)
   pages/         Home, About, Fun, CaseStudy, CustomCaseStudy, NotFound
-  game/          Мини-игра: roomEngine (логика), roomArt и roomRender (графика)
   styles/        global.css — токены: цвета, отступы, шрифты, кнопки
 ```
 

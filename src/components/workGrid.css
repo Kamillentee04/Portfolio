@@ -1,0 +1,44 @@
+/* ── Сетка проектов и «Сейчас / Раньше» ─────────────────────── */
+
+.wg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.wg-col { display: flex; flex-direction: column; gap: 40px; }
+
+.wg-item { display: block; }
+
+.wg-media { overflow: hidden; border-radius: 2px; background: var(--paper-sunken); }
+.wg-img { width: 100%; height: auto; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.wg-link:hover .wg-img,
+.wg-link:hover .wg-tile { transform: scale(1.025); }
+
+.wg-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  color: #fff;
+  font-size: clamp(20px, 2.6vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.wg-tile-0 { background: radial-gradient(120% 90% at 18% 8%, #8B78FF, transparent 62%), radial-gradient(100% 80% at 92% 92%, #E27BFF, transparent 58%), #34248f; }
+.wg-tile-1 { background: radial-gradient(110% 90% at 85% 10%, #5BE9B1, transparent 60%), radial-gradient(100% 90% at 10% 95%, #6B57FF, transparent 62%), #1f3a8a; }
+.wg-tile-2 { background: radial-gradient(110% 90% at 20% 15%, #B6E600, transparent 55%), radial-gradient(110% 90% at 90% 90%, #6B57FF, transparent 60%), #2b2470; }
+
+.wg-cap { margin: 12px 0 0; font-size: 13px; line-height: 1.4; color: var(--ink-soft); }
+.wg-cap b { font-weight: 600; color: var(--ink); }
+.wg-sep { margin: 0 6px; color: var(--ink-faint); }
+
+.wg-all { margin: var(--s-7) 0 0; font-size: 14px; }
+
+/* Currently / Previously */
+.who { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 32px; margin-top: var(--s-7); max-width: 640px; }
+.who-label { margin: 0 0 4px; font-size: 12px; font-weight: 500; color: var(--ink-faint); }
+.who-line { margin: 0; font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--ink); }
+
+@media (max-width: 720px) {
+  .wg { display: flex; flex-direction: column; gap: 40px; }
+  .wg-col { display: contents; }
+  .who { grid-template-columns: 1fr; gap: 20px; }
+}

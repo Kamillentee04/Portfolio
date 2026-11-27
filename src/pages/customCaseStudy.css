@@ -12,15 +12,15 @@
   position: sticky;
   left: 0;
   z-index: 2;
-  background: #fff; /* подставьте фон вашей страницы/карточки */
+  background: var(--paper-sunken);
 }
 
 /* Карточки-аккордеоны для мобильной версии */
 .cs-cjm-card {
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--line);
   border-radius: 12px;
   padding: 14px 16px;
-  background: #fafafa;
+  background: var(--paper-raised);
 }
 .cs-cjm-card summary {
   display: flex;
@@ -35,7 +35,7 @@
   content: '+';
   margin-left: auto;
   font-size: 20px;
-  color: #888;
+  color: var(--ink-faint);
 }
 .cs-cjm-card[open] summary::after { content: '−'; }
 
@@ -44,7 +44,7 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: #6C5CE7; /* замените на акцентный цвет вашей темы */
+  background: var(--accent-fill);
   color: #fff;
   display: flex;
   align-items: center;
@@ -62,7 +62,7 @@
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: .03em;
-  color: #888;
+  color: var(--ink-faint);
   margin-bottom: 2px;
 }
 .cs-cjm-card-body dd { margin: 0; font-size: 14px; }

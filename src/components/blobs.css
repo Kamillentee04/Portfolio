@@ -1,0 +1,44 @@
+/* ── Фоновые пятна (blob tracking) ─────────────────────────── */
+
+.blobs {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  will-change: transform;
+  transform: translate3d(62vw, 32vh, 0);
+}
+
+/* Овальное пятно медленно вращается — получается живая, неровная форма */
+.blob-shape {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 46% 54% 52% 48% / 52% 46% 54% 48%;
+  background: radial-gradient(closest-side, var(--blob) 0%, var(--blob) 30%, transparent 100%);
+  animation: blob-morph 22s ease-in-out infinite alternate;
+}
+
+@keyframes blob-morph {
+  0%   { transform: rotate(0deg) scale(1, 0.82); }
+  50%  { transform: rotate(140deg) scale(0.92, 1.05); }
+  100% { transform: rotate(300deg) scale(1.06, 0.86); }
+}
+
+.blob-violet { --size: min(64vw, 660px); --blob: rgba(107, 87, 255, 0.5); }
+.blob-lime   { --size: min(42vw, 420px); --blob: rgba(182, 230, 0, 0.17); }
+.blob-orchid { --size: min(52vw, 520px); --blob: rgba(226, 123, 255, 0.24); }
+
+@media (prefers-reduced-motion: reduce) {
+  .blob-shape { animation: none; }
+}

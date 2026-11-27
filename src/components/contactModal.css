@@ -8,7 +8,7 @@
   align-items: center;
   justify-content: center;
   padding: var(--s-5);
-  background: rgba(19, 18, 42, 0.55);
+  background: rgba(5, 4, 14, 0.72);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   animation: cm-fade 0.18s ease;
@@ -22,6 +22,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   background: var(--paper-raised);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
   padding: var(--s-6);
@@ -121,7 +122,7 @@
   color: var(--accent);
 }
 
-.cm-icon-li { background: rgba(47, 107, 255, 0.12); color: #2F6BFF; }
+.cm-icon-li { background: rgba(47, 107, 255, 0.12); color: #8FAEFF; }
 .cm-icon-mail { background: var(--paper-sunken); color: var(--ink-soft); }
 
 .cm-row-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }

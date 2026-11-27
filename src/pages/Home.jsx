@@ -2,25 +2,38 @@ import { Link } from 'react-router-dom'
 import { getCaseStudies, HOME_SLUGS } from '../data/caseStudies.js'
 import { getInProgress } from '../data/inProgress.js'
 import { getWorkplaces } from '../data/workplaces.js'
-import CaseCard from '../components/CaseCard.jsx'
-import ProjectCard from '../components/ProjectCard.jsx'
+import WorkGrid from '../components/WorkGrid.jsx'
 import { useLang } from '../i18n/LanguageContext.jsx'
 import './home.css'
+
+const isCurrent = (w) => /сейчас|now/i.test(w.dates)
 
 export default function Home() {
   const { lang, t } = useLang()
   const workplaces = getWorkplaces(lang)
-  const caseStudies = HOME_SLUGS
+  const current = workplaces.filter(isCurrent)
+  const previous = workplaces.filter((w) => !isCurrent(w))
+
+  const cases = HOME_SLUGS
     .map((slug) => getCaseStudies(lang).find((c) => c.slug === slug))
     .filter(Boolean)
   const inProgress = getInProgress(lang).filter((p) => p.onHome)
 
+  const items = [
+    ...cases.map((c) => ({
+      key: c.slug, to: `/case/${c.slug}`, name: c.company || c.title,
+      kind: c.status || c.tags?.[0], year: c.year, cover: c.coverImage,
+    })),
+    ...inProgress.map((p) => ({
+      key: p.id, to: p.href || null, name: p.title, kind: p.status, year: p.year, cover: p.coverImage,
+    })),
+  ]
+
   return (
     <>
-      {/* ── Первый экран ─────────────────────────────── */}
       <section className="hero">
         <div className="wrap hero-inner">
-          <p className="eyebrow eyebrow-live">{t('common.openToWork')}</p>
+          <p className="status-line">{t('common.openToWork')}</p>
 
           <h1 className="hero-title">
             {t('home.heroTitleLine1')}
@@ -29,63 +42,29 @@ export default function Home() {
 
           <p className="hero-lead">{t('home.heroLead')}</p>
 
-          <div className="work-block">
-            <h2 className="work-block-title">{t('home.workTitle')}</h2>
-            <ul className="work-cols">
-              {workplaces.map((w) => (
-                <li key={w.id} className="work-col">
-                  <p className="work-col-company">
-                    {w.company} <span>{w.tag}</span>
-                  </p>
-                  <p className="work-col-role">{w.role}</p>
-                  <p className="work-col-dates">{w.dates}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="hero-actions">
-            <a href="#work" className="btn btn-primary">{t('home.heroCta')}</a>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Кейсы ────────────────────────────────────── */}
-      <section id="work" className="wrap section">
-        <div className="section-head">
-          <div>
-            <h2>{t('home.casesTitle')}</h2>
-          </div>
-        </div>
-
-        <div className="work-grid work-grid-2">
-          {caseStudies.map((c, i) => (
-            <CaseCard key={c.slug} item={c} index={i + 1} total={caseStudies.length} compact />
-          ))}
-        </div>
-
-        <div className="all-projects">
-          <Link to="/cases" className="btn btn-primary">{t('home.allProjects')}</Link>
-        </div>
-      </section>
-
-      {/* ── Проекты в разработке ─────────────────────── */}
-      {inProgress.length > 0 && (
-        <section id="in-progress" className="wrap section-tight in-progress">
-          <div className="section-head">
+          <div className="who">
             <div>
-              <h2>{t('home.inProgressTitle')}</h2>
+              <h2 className="who-label">{t('home.currently')}</h2>
+              {current.map((w) => (
+                <p key={w.id} className="who-line">{w.role} @ {w.company}</p>
+              ))}
             </div>
-            <p>{t('home.inProgressLead')}</p>
+            <div>
+              <h2 className="who-label">{t('home.previously')}</h2>
+              <p className="who-line">
+                {previous.map((w) => `${w.role} @ ${w.company}`).join(', ')}
+              </p>
+            </div>
           </div>
+        </div>
+      </section>
 
-          <div className="progress-grid">
-            {inProgress.map((p) => (
-              <ProjectCard key={p.id} item={p} />
-            ))}
-          </div>
-        </section>
-      )}
+      <section id="work" className="wrap wg-section" aria-label={t('home.casesTitle')}>
+        <WorkGrid items={items} />
+        <p className="wg-all">
+          <Link to="/cases" className="arrow-link">{t('home.allProjects')} →</Link>
+        </p>
+      </section>
     </>
   )
 }
