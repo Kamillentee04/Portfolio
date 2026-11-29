@@ -14,28 +14,35 @@ const L = {
     tools: 'Figma',
     dash: '—',
     note: 'Это шаблон страницы. Заголовки блоков останутся, а текст будет заменён на реальный.',
-    about: 'О проекте',
-    aboutText: [
-      'Здесь будет краткое описание продукта: для кого он, какую задачу решает и в каком контексте я над ним работаю.',
-      'Здесь — гипотеза или главный вопрос, с которого начался проект.',
+    overview: 'Обзор',
+    overviewText: [
+      'Одной-двумя фразами: что за продукт, для кого он и какую задачу решает.',
+      'Моя роль и контекст: с кем работала, сколько длился проект и что именно я делала.',
     ],
     problem: 'Проблема',
     business: 'Бизнес',
     user: 'Пользователь',
     businessList: ['Какую бизнес-задачу нужно было решить.', 'Какие метрики хотели улучшить.'],
     userList: ['С какими трудностями сталкивались пользователи.', 'Что мешало им дойти до цели.'],
-    research: 'Research',
-    researchList: [
-      'Конкурентный анализ и лучшие практики.',
-      'Интервью и опросы пользователей.',
-      'Анализ текущего пути пользователя.',
+    exploration: 'Исследование вариантов',
+    options: [
+      { title: 'Вариант 1', text: 'Идея в одном-двух предложениях и скриншот. Что в ней сработало, а что нет.' },
+      { title: 'Вариант 2', text: 'Другой подход к той же задаче. Почему он оказался слабее или сильнее.' },
+      { title: 'Вариант 3', text: 'Ещё одно направление — можно удалить, если вариантов было два.' },
     ],
-    process: 'Процесс',
-    steps: ['Исследование', 'Структура и сценарии', 'Прототип', 'Тестирование', 'Передача в разработку'],
+    decisions: 'Ключевые решения',
+    decisionsList: [
+      { title: 'Решение 1: что именно выбрала', text: 'Почему это решение лучше остальных и какой компромисс за ним стоит.' },
+      { title: 'Решение 2: что именно выбрала', text: 'Что изменилось для пользователя и как это связано с метриками.' },
+    ],
     solution: 'Решение',
-    solutionText: ['Здесь будет описание ключевых решений и экранов: что изменилось и почему.'],
-    result: 'Результат и выводы',
-    resultText: ['Здесь будут результаты, метрики и выводы: что получилось и чему научилась.'],
+    solutionText: ['Что получилось в итоге: ключевые экраны и сценарии, что изменилось и почему.'],
+    screens: [['Ключевой экран 1', 'Подпись: что на экране'], ['Ключевой экран 2', 'Подпись: что на экране']],
+    reflection: 'Выводы',
+    takeaways: [
+      { title: 'Главный вывод 1', text: 'Чему меня научил этот проект — одним-двумя предложениями.' },
+      { title: 'Главный вывод 2', text: 'Что я бы сделала иначе или возьму в следующий проект.' },
+    ],
   },
   en: {
     status: 'In progress',
@@ -46,28 +53,35 @@ const L = {
     tools: 'Figma',
     dash: '—',
     note: 'This is a page template. The block headings will stay, the text will be replaced with the real thing.',
-    about: 'About the project',
-    aboutText: [
-      'A short description of the product will go here: who it is for, what problem it solves and the context I work on it in.',
-      'And here — the hypothesis or the key question the project started from.',
+    overview: 'Overview',
+    overviewText: [
+      'One or two sentences: what the product is, who it is for and what problem it solves.',
+      'My role and context: who I worked with, how long the project lasted and what exactly I did.',
     ],
     problem: 'Problem',
     business: 'Business',
     user: 'User',
     businessList: ['What business problem had to be solved.', 'Which metrics we wanted to improve.'],
     userList: ['What difficulties users ran into.', 'What stopped them from reaching their goal.'],
-    research: 'Research',
-    researchList: [
-      'Competitor analysis and best practices.',
-      'User interviews and surveys.',
-      'Analysis of the current user journey.',
+    exploration: 'Exploration',
+    options: [
+      { title: 'Option 1', text: 'The idea in a sentence or two, plus a screenshot. What worked and what did not.' },
+      { title: 'Option 2', text: 'A different approach to the same problem. Why it turned out weaker or stronger.' },
+      { title: 'Option 3', text: 'One more direction — delete this card if there were only two.' },
     ],
-    process: 'Process',
-    steps: ['Research', 'Structure and flows', 'Prototype', 'Testing', 'Handoff to development'],
+    decisions: 'Key decisions',
+    decisionsList: [
+      { title: 'Decision 1: what I chose', text: 'Why this beats the alternatives and what trade-off comes with it.' },
+      { title: 'Decision 2: what I chose', text: 'What changed for the user and how it ties to the metrics.' },
+    ],
     solution: 'Solution',
-    solutionText: ['A description of the key decisions and screens will go here: what changed and why.'],
-    result: 'Outcome and takeaways',
-    resultText: ['Results, metrics and takeaways will go here: what worked and what I learned.'],
+    solutionText: ['What we ended up with: key screens and flows, what changed and why.'],
+    screens: [['Key screen 1', 'Caption: what is on the screen'], ['Key screen 2', 'Caption: what is on the screen']],
+    reflection: 'Reflection',
+    takeaways: [
+      { title: 'Takeaway 1', text: 'What this project taught me, in a sentence or two.' },
+      { title: 'Takeaway 2', text: 'What I would do differently or carry into the next project.' },
+    ],
   },
 }
 
@@ -93,9 +107,11 @@ function template(lang, { slug, title, company }) {
       { label: f[3], value: c.tools },
       { label: f[4], value: c.dash },
     ],
+    /* Структура как в кейсах на rachelchen.tech:
+       Обзор → Проблема → Исследование → Решения → Решение → Выводы */
     customSections: [
       { type: 'note', text: c.note },
-      { title: c.about, type: 'text', paragraphs: c.aboutText },
+      { title: c.overview, type: 'text', paragraphs: c.overviewText },
       {
         title: c.problem,
         type: 'twoColumn',
@@ -104,10 +120,19 @@ function template(lang, { slug, title, company }) {
           { title: c.user, list: c.userList },
         ],
       },
-      { title: c.research, type: 'checklist', items: c.researchList },
-      { title: c.process, type: 'timeline', steps: c.steps },
+      { title: c.exploration, type: 'cards', columns: 3, items: c.options },
+      {
+        title: c.decisions,
+        type: 'cards',
+        columns: 2,
+        items: c.decisionsList,
+      },
       { title: c.solution, type: 'text', paragraphs: c.solutionText },
-      { title: c.result, type: 'conclusion', paragraphs: c.resultText },
+      {
+        type: 'screens',
+        items: c.screens.map(([label, caption]) => ({ label, caption, size: '1400×900' })),
+      },
+      { title: c.reflection, type: 'takeaways', items: c.takeaways },
     ],
   }
 }

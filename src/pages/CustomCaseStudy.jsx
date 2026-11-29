@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import ImageSlot from '../components/ImageSlot.jsx'
 import { getCaseStudies } from '../data/caseStudies.js'
@@ -9,6 +10,15 @@ export default function CustomCaseStudy({ item }) {
   const caseStudies = getCaseStudies(lang)
   const coverImages = item.images?.cover || []
 
+  /* Нумеруем только блоки с заголовком: 01, 02, 03… без пропусков */
+  let n = 0
+  const blocks = item.customSections.map((block) => ({
+    block,
+    number: block.title ? ++n : null,
+    id: block.title ? `cs-sec-${n}` : undefined,
+  }))
+  const tocItems = blocks.filter((b) => b.id).map((b) => ({ id: b.id, number: b.number, label: b.block.title }))
+
   const currentIndex = caseStudies.findIndex((c) => c.slug === item.slug)
   const nextCase = caseStudies[(currentIndex + 1) % caseStudies.length]
   const hasNext = nextCase && nextCase.slug !== item.slug
@@ -17,19 +27,18 @@ export default function CustomCaseStudy({ item }) {
     <article className="case">
       {/* ── Шапка кейса ─────────────────────────────── */}
       <div className="wrap case-topbar">
-        <Link to="/" className="back-link">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-            strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M19 12H6M11 18l-6-6 6-6" />
-          </svg>
-          {t('caseStudy.allCases')}
-        </Link>
+        <nav className="cs-crumb" aria-label="breadcrumb">
+          <Link to="/#work">{t('caseStudy.crumbRoot')}</Link>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{item.company || item.title}</span>
+        </nav>
         <span className="case-counter">
           {String(currentIndex + 1).padStart(2, '0')} / {String(caseStudies.length).padStart(2, '0')}
         </span>
       </div>
 
       <header className="wrap cs-title-block">
+        {item.status && <p className="cs-status">{item.status}</p>}
         <p className="cs-kicker">
           {[item.company, item.year, item.tags?.[0]].filter(Boolean).join(' · ')}
         </p>
@@ -61,9 +70,11 @@ export default function CustomCaseStudy({ item }) {
       </section>
 
       {/* ── Содержательные блоки ────────────────────── */}
-      {item.customSections.map((block, i) => (
-        <Block key={i} block={block} number={i + 1} company={item.company} t={t} />
+      {blocks.map(({ block, number, id }, i) => (
+        <Block key={i} id={id} block={block} number={number} company={item.company} t={t} />
       ))}
+
+      <CaseToc items={tocItems} label={t('caseStudy.contents')} />
 
       {/* ── Переход к следующему кейсу ──────────────── */}
       <nav className="wrap case-next" aria-label={t('caseStudy.otherCases')}>
@@ -87,11 +98,11 @@ export default function CustomCaseStudy({ item }) {
 }
 
 /* ── Обёртка блока: номер + заголовок + содержимое ─────────── */
-function Block({ block, number, company, t }) {
+function Block({ id, block, number, company, t }) {
   const wide = ['screens', 'table', 'cjm', 'compare', 'matrix'].includes(block.type)
 
   return (
-    <section className={`wrap cs-block ${wide ? 'cs-block-wide' : ''}`}>
+    <section id={id} className={`wrap cs-block ${wide ? 'cs-block-wide' : ''}`}>
       {block.title && (
         <div className="cs-block-head">
           <span className="cs-block-num">{String(number).padStart(2, '0')}</span>
@@ -349,6 +360,18 @@ function BlockBody({ block, company, t }) {
         </>
       )
 
+    case 'takeaways':
+      return (
+        <div className="cs-takeaways">
+          {block.items.map((it, i) => (
+            <div className="cs-take" key={i}>
+              <h3>{it.title}</h3>
+              <p>{it.text}</p>
+            </div>
+          ))}
+        </div>
+      )
+
     case 'note':
       return <p className="cs-note">{block.text}</p>
 
@@ -362,6 +385,54 @@ function BlockBody({ block, company, t }) {
     default:
       return null
   }
+}
+
+/* Оглавление справа (как у Rachel Chen): подсвечивает раздел, который сейчас на экране.
+   Показывается только на широких экранах — см. customCaseStudy.css */
+function CaseToc({ items, label }) {
+  const [active, setActive] = useState(items[0]?.id)
+
+  const ids = items.map((i) => i.id).join('|')
+
+  useEffect(() => {
+    const els = ids.split('|').map((id) => document.getElementById(id)).filter(Boolean)
+    if (!els.length || typeof IntersectionObserver === 'undefined') return
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
+        if (visible[0]) setActive(visible[0].target.id)
+      },
+      { rootMargin: '-110px 0px -62% 0px', threshold: 0 },
+    )
+    els.forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [ids])
+
+  if (items.length < 3) return null
+
+  const go = (e, id) => {
+    e.preventDefault()
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    setActive(id)
+  }
+
+  return (
+    <nav className="cs-toc" aria-label={label}>
+      <p className="cs-toc-label">{label}</p>
+      <ol>
+        {items.map((it) => (
+          <li key={it.id}>
+            <a href={`#${it.id}`} className={active === it.id ? 'is-active' : ''} onClick={(e) => go(e, it.id)}>
+              <span>{String(it.number).padStart(2, '0')}</span>
+              {it.label}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
 }
 
 function ScrollBox({ children, hint, className = '' }) {

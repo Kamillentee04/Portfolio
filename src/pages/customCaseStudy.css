@@ -66,3 +66,104 @@
   margin-bottom: 2px;
 }
 .cs-cjm-card-body dd { margin: 0; font-size: 14px; }
+
+/* ============================================================
+   Оформление кейса в духе rachelchen.tech/projects/*
+   крошки · статус · оглавление справа · блок «Выводы»
+   ============================================================ */
+
+/* Крошки «Кейсы / Название» вместо кнопки «назад» */
+.cs-crumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-faint);
+}
+.cs-crumb a { color: var(--ink-soft); transition: color 0.15s ease; }
+.cs-crumb a:hover { color: var(--accent); }
+.cs-crumb [aria-current] { color: var(--ink); }
+
+/* Бейдж «В разработке» над заголовком */
+.cs-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 var(--s-4);
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--lime);
+  color: var(--dark);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cs-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--dark); }
+
+/* Блок «Выводы / Reflection»: крупные тезисы без рамок, как у Rachel */
+.cs-takeaways {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--s-6) var(--s-7);
+}
+.cs-take { padding-top: var(--s-4); border-top: 2px solid var(--lime); }
+.cs-take h3 {
+  margin: 0 0 var(--s-3);
+  font-size: clamp(19px, 2.2vw, 24px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.cs-take p { margin: 0; font-size: 15.5px; line-height: 1.7; color: var(--ink-soft); }
+
+/* Оглавление: фиксировано справа, только когда хватает места */
+.cs-toc { display: none; }
+
+@media (min-width: 1300px) {
+  /* Колонка кейса уже и симметрична — слева меню, справа оглавление */
+  .case .wrap { max-width: min(880px, calc(100vw - 440px)); }
+
+  .cs-toc {
+    display: block;
+    position: fixed;
+    top: clamp(110px, 24vh, 190px);
+    right: 24px;
+    z-index: 40;
+    width: 176px;
+    max-height: calc(100vh - 220px);
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .cs-toc::-webkit-scrollbar { display: none; }
+
+  .cs-toc-label {
+    margin: 0 0 var(--s-3);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .cs-toc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; border-left: 1px solid var(--line); }
+
+  .cs-toc a {
+    display: flex;
+    gap: 8px;
+    padding: 5px 0 5px 12px;
+    margin-left: -1px;
+    border-left: 1px solid transparent;
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: var(--ink-faint);
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .cs-toc a span { flex: none; font-variant-numeric: tabular-nums; opacity: 0.6; }
+  .cs-toc a:hover { color: var(--ink); }
+  .cs-toc a.is-active { color: var(--lime); border-left-color: var(--lime); }
+  .cs-toc a.is-active span { opacity: 1; }
+}

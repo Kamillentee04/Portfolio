@@ -6,6 +6,19 @@ const about = {
     lead:
       'UX/UI-дизайнер с опытом почти 3 года в создании цифровых продуктов для FinTech, EdTech, MedTech и AI-платформ. Специализируюсь на пользовательских исследованиях, построении многошаговых сценариев и дизайн-системах. Участвовала в разработке AI-продукта в сфере здравоохранения, для которого команда выиграла грант на 40 млн ₸.',
 
+    /* Текст в стиле rachelchen.tech/about: первый абзац — крупно, остальные — обычным размером.
+       bio      — абзацы (можно добавлять и убирать)
+       outside  — строка про увлечения вне работы; пока пусто — не показывается.
+                  Пример: 'Вне дизайна я танцую, хожу в горы и ищу вкусную еду.'
+       closing  — финальная строка с приглашением написать */
+    bio: [
+      'Я продуктовый дизайнер с инженерным взглядом: по образованию — программная инженерия, а до дизайна я учила детей собирать роботов.',
+      'Больше всего люблю сложные многошаговые сценарии, исследования и дизайн-системы — особенно в FinTech, EdTech, MedTech и AI-продуктах.',
+      'Участвовала в создании AI-продукта для здравоохранения, на который команда получила грант в 40 млн ₸.',
+    ],
+    outside: '',
+    closing: 'Открыта к предложениям. Напишите, если хотите поработать вместе или просто познакомиться!',
+
     experience: [
       {
         dates: 'Февраль 2026 — настоящее время',
@@ -106,6 +119,14 @@ const about = {
   en: {
     lead:
       'UX/UI designer with almost 3 years of experience building digital products for FinTech, EdTech, MedTech and AI platforms. I specialise in user research, designing multi-step flows and building design systems. I contributed to an AI healthcare product for which the team won a grant of 40 million ₸.',
+
+    bio: [
+      'I’m a product designer with an engineering lens: I studied software engineering, and before design I taught kids to build robots.',
+      'I enjoy complex multi-step flows, research and design systems the most — especially in FinTech, EdTech, MedTech and AI products.',
+      'I helped build an AI healthcare product that won the team a 40 million ₸ grant.',
+    ],
+    outside: '',
+    closing: 'Open to opportunities. Reach out if you’d like to work together or just say hi!',
 
     experience: [
       {
@@ -218,6 +239,51 @@ export const tools = [
   { name: 'Jira', icon: 'case-images/icons/atlassian-jira-icon.svg' },
   { name: 'Claude', icon: 'case-images/icons/claude-ai-icon(1).svg' },
   { name: 'ChatGPT', icon: 'case-images/icons/chatgpt-icon.svg' },
+]
+
+/* Фотосекции страницы «Обо мне» (как «01 / Me», «02 / Design friends» у Rachel).
+   Каждая секция — заголовок и 1–3 фото. Положите файлы в public/about/ и впишите src.
+   Пока у секции нет ни одного src, на сайте она скрыта (в `npm run dev` видна как заглушка).
+   ratio — пропорции кадра: '4/5' (портрет), '1/1', '4/3' (горизонталь). */
+export const gallery = [
+  {
+    id: 'me',
+    title: { ru: 'Я', en: 'Me' },
+    images: [{ src: '/case-images/avatar.jpg', ratio: '1/1', alt: { ru: 'Портрет', en: 'Portrait' } }],
+  },
+  {
+    id: 'team',
+    title: { ru: 'Команда', en: 'Team' },
+    images: [
+      { src: '', ratio: '4/3', alt: { ru: 'С командой', en: 'With the team' } },
+      { src: '', ratio: '4/3', alt: { ru: 'На работе', en: 'At work' } },
+    ],
+  },
+  {
+    id: 'community',
+    title: { ru: 'Хакатоны и сообщество', en: 'Hackathons & community' },
+    images: [
+      { src: '', ratio: '4/3', alt: { ru: 'Хакатон', en: 'Hackathon' } },
+      { src: '', ratio: '4/3', alt: { ru: 'Мероприятие', en: 'Event' } },
+    ],
+  },
+  {
+    id: 'outside',
+    title: { ru: 'Вне работы', en: 'Outside of work' },
+    images: [
+      { src: '', ratio: '4/5', alt: { ru: 'Увлечение', en: 'Hobby' } },
+      { src: '', ratio: '4/5', alt: { ru: 'Увлечение', en: 'Hobby' } },
+      { src: '', ratio: '4/5', alt: { ru: 'Увлечение', en: 'Hobby' } },
+    ],
+  },
+  {
+    id: 'travel',
+    title: { ru: 'Путешествия', en: 'Adventures' },
+    images: [
+      { src: '', ratio: '4/3', alt: { ru: 'Путешествие', en: 'Trip' } },
+      { src: '', ratio: '4/3', alt: { ru: 'Путешествие', en: 'Trip' } },
+    ],
+  },
 ]
 
 export function getAbout(lang = 'ru') {

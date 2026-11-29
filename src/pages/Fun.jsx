@@ -51,16 +51,9 @@ export default function Fun() {
 
   return (
     <>
-      {/* ── Шапка раздела ─────────────────────────────── */}
-      <section className="wrap fun-hero">
-        <p className="fun-wip">{t('fun.wip')}</p>
-        <h1 className="fun-title">{t('fun.title')}</h1>
-        <p className="fun-lead">{t('fun.lead')}</p>
-      </section>
-
       {/* ── Блог ──────────────────────────────────────── */}
       <section className="wrap section fun-blog" aria-labelledby="blog-title">
-        <h2 id="blog-title" className="sr-only">{t('fun.blogTitle')}</h2>
+        <h1 id="blog-title" className="sr-only">{t('fun.title')}</h1>
 
         <div className="fun-tabs" role="group" aria-label={t('fun.filterLabel')}>
           {FUN_CATEGORIES.map((c) => (
@@ -75,8 +68,6 @@ export default function Fun() {
             </button>
           ))}
         </div>
-
-        <p className="fun-note">{t('fun.wipNote')}</p>
 
         {visible.length > 0 ? (
           <div className="fun-grid">

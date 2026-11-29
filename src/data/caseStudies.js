@@ -22,8 +22,10 @@ const ORDER = [
 const HIDDEN_SLUGS = ['alma-tv', 're-kassa', 'qmed-ai']
 
 export function getCaseStudies(lang = 'ru') {
+  /* В `npm run dev` скрытые кейсы видны — чтобы их можно было оформлять;
+     на готовом сайте (npm run build) они по-прежнему скрыты. */
   const all = [...(byLang[lang] || ru), ...(soon[lang] || soon.ru)].filter(
-    (c) => !HIDDEN_SLUGS.includes(c.slug),
+    (c) => import.meta.env.DEV || !HIDDEN_SLUGS.includes(c.slug),
   )
   const rank = (slug) => {
     const i = ORDER.indexOf(slug)

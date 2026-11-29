@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import { getContacts } from '../data/contacts.js'
 import { useLang } from '../i18n/LanguageContext.jsx'
 import './footer.css'
@@ -15,8 +14,6 @@ export default function Footer() {
         <a href={contacts.telegram} target="_blank" rel="noreferrer">{t('footer.telegram')}</a>
         <a href={contacts.telegramChannel} target="_blank" rel="noreferrer">{t('footer.telegramChannel')}</a>
         <a href={contacts.linkedin} target="_blank" rel="noreferrer">{t('footer.linkedin')}</a>
-        <a href={contacts.resume} target="_blank" rel="noreferrer">{t('nav.resume')}</a>
-        <Link to="/contact">{t('common.write')}</Link>
       </div>
       <div className="wrap footer-base">
         <p>© {year} {contacts.name}</p>

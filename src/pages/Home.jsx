@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import { getCaseStudies, HOME_SLUGS } from '../data/caseStudies.js'
 import { getInProgress } from '../data/inProgress.js'
 import { getWorkplaces } from '../data/workplaces.js'
@@ -6,13 +5,11 @@ import WorkGrid from '../components/WorkGrid.jsx'
 import { useLang } from '../i18n/LanguageContext.jsx'
 import './home.css'
 
-const isCurrent = (w) => /сейчас|now/i.test(w.dates)
-
 export default function Home() {
   const { lang, t } = useLang()
   const workplaces = getWorkplaces(lang)
-  const current = workplaces.filter(isCurrent)
-  const previous = workplaces.filter((w) => !isCurrent(w))
+  const current = workplaces.filter((w) => w.current)
+  const previous = workplaces.filter((w) => !w.current)
 
   const cases = HOME_SLUGS
     .map((slug) => getCaseStudies(lang).find((c) => c.slug === slug))
@@ -40,8 +37,6 @@ export default function Home() {
             <br className="hero-br" /> {t('home.heroTitleLine2')}
           </h1>
 
-          <p className="hero-lead">{t('home.heroLead')}</p>
-
           <div className="who">
             <div>
               <h2 className="who-label">{t('home.currently')}</h2>
@@ -51,9 +46,9 @@ export default function Home() {
             </div>
             <div>
               <h2 className="who-label">{t('home.previously')}</h2>
-              <p className="who-line">
-                {previous.map((w) => `${w.role} @ ${w.company}`).join(', ')}
-              </p>
+              {previous.map((w) => (
+                <p key={w.id} className="who-line">{w.role} @ {w.company}</p>
+              ))}
             </div>
           </div>
         </div>
@@ -61,9 +56,6 @@ export default function Home() {
 
       <section id="work" className="wrap wg-section" aria-label={t('home.casesTitle')}>
         <WorkGrid items={items} />
-        <p className="wg-all">
-          <Link to="/cases" className="arrow-link">{t('home.allProjects')} →</Link>
-        </p>
       </section>
     </>
   )

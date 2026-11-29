@@ -1,19 +1,16 @@
-/* Места работы — полоса на главной (как в списке «Где я работала»).
-   tag — серая подпись рядом с названием (отрасль или компания). */
+/* Места работы — блок «Сейчас / Раньше» на главной.
+   current: true — показывается в «Сейчас», иначе в «Раньше». */
 
 const workplaces = [
-  { id: 'nedra', company: 'nedra.kz', tag: 'Muveti',
+  { id: 'nedra', company: 'Nedra', tag: 'Muveti', current: true,
     role: { ru: 'Product Designer', en: 'Product Designer' },
     dates: { ru: '2026 – сейчас', en: '2026 – now' } },
-  { id: 'qbots', company: 'qBots', tag: 'MedTech',
-    role: { ru: 'UX/UI Designer', en: 'UX/UI Designer' },
+  { id: 'qbots', company: 'qBots', tag: 'MedTech', current: false,
+    role: { ru: 'UX/UI дизайнер', en: 'UX/UI Designer' },
     dates: { ru: '2026 – сейчас', en: '2026 – now' } },
-  { id: 'prodengi', company: 'Prodengi', tag: 'FinTech',
-    role: { ru: 'UX/UI Designer', en: 'UX/UI Designer' },
+  { id: 'prodengi', company: 'Prodengi Group', tag: 'FinTech', current: false,
+    role: { ru: 'UX/UI дизайнер', en: 'UX/UI Designer' },
     dates: { ru: '2025 – 2026', en: '2025 – 2026' } },
-  { id: 'indrive', company: 'inDrive', tag: 'EdTech',
-    role: { ru: 'UX/UI Designer', en: 'UX/UI Designer' },
-    dates: { ru: '2023 – 2024', en: '2023 – 2024' } },
 ]
 
 export function getWorkplaces(lang = 'ru') {

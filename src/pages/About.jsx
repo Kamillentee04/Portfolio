@@ -1,113 +1,199 @@
 import { Link } from 'react-router-dom'
 import { getContacts } from '../data/contacts.js'
-import { getAbout, tools } from '../data/about.js'
+import { getAbout, gallery, tools } from '../data/about.js'
+import { getWorkplaces } from '../data/workplaces.js'
 import { useLang } from '../i18n/LanguageContext.jsx'
 import './about.css'
+
+const IS_DEV = import.meta.env.DEV
+const isNow = (dates) => /сейчас|настоящее|now|present/i.test(dates)
+
+/* «Февраль 2026 — настоящее время» → «2026 – сейчас» */
+function years(dates, nowLabel) {
+  const ys = dates.match(/\d{4}/g) || []
+  if (!ys.length) return dates
+  const start = ys[0]
+  const end = isNow(dates) ? nowLabel : ys[ys.length - 1]
+  return start === end ? start : `${start} – ${end}`
+}
+
+function Photo({ img, lang, slotLabel }) {
+  const alt = img.alt?.[lang] ?? img.alt?.ru ?? ''
+  const style = { aspectRatio: img.ratio || '4/3' }
+  if (img.src) {
+    return (
+      <figure className="ab-photo" style={style}>
+        <img src={img.src} alt={alt} loading="lazy" />
+      </figure>
+    )
+  }
+  /* Заглушки видны только в `npm run dev` — на готовом сайте пустые кадры скрыты */
+  if (!IS_DEV) return null
+  return (
+    <figure className="ab-photo ab-photo-empty" style={style}>
+      <span>{slotLabel}</span>
+      <small>{alt}</small>
+    </figure>
+  )
+}
 
 export default function About() {
   const { lang, t } = useLang()
   const contacts = getContacts(lang)
   const data = getAbout(lang)
+  const nowLabel = lang === 'ru' ? 'сейчас' : 'now'
+
+  /* Строки списка: текущие места (из workplaces) + весь опыт из about.js */
+  const jobs = data.experience.map((j) => ({
+    company: j.company,
+    role: j.role,
+    year: years(j.dates, nowLabel),
+    current: isNow(j.dates),
+  }))
+  getWorkplaces(lang)
+    .filter((w) => isNow(w.dates) && !jobs.some((j) => j.company.toLowerCase() === w.company.toLowerCase()))
+    .reverse()
+    .forEach((w) => jobs.unshift({ company: w.company, role: w.role, year: years(w.dates, nowLabel), current: true }))
+
+  const current = jobs.filter((j) => j.current)
+  const previous = jobs.filter((j) => !j.current)
+
+  const sections = gallery
+    .map((g) => ({
+      ...g,
+      shown: g.images.filter((img) => img.src || IS_DEV),
+    }))
+    .filter((g) => g.shown.length > 0)
+
+  const [lead, ...rest] = data.bio
 
   return (
     <article className="about-page">
-      <section className="wrap about-hero">
-        <div className="about-hero-text">
-          <p className="eyebrow eyebrow-live">{t('common.openToWork')}</p>
-          <h1>{contacts.name}</h1>
-          <p className="about-role">{contacts.role}</p>
-          <p className="about-lead">{data.lead}</p>
-          <div className="about-actions">
-            <Link to="/contact" className="btn btn-primary">
-              {t('common.writeMe')}
-            </Link>
-          </div>
-        </div>
+      {/* ── Текст о себе ─────────────────────────────── */}
+      <header className="wrap about-wrap ab-intro">
+        <h1 className="ab-lead">{lead}</h1>
+        {rest.map((p, i) => <p className="ab-p" key={i}>{p}</p>)}
+        {data.outside && <p className="ab-p">{data.outside}</p>}
+        <p className="ab-p ab-open">
+          <span className="ab-dot" aria-hidden="true" />
+          {data.closing}
+        </p>
+        <p className="ab-links">
+          <Link to="/contact" className="arrow-link">{t('common.writeMe')} →</Link>
+          <a href={contacts.resume} target="_blank" rel="noreferrer" className="arrow-link">{t('about.resume')} ↗</a>
+        </p>
+      </header>
+
+      {/* ── Список мест ──────────────────────────────── */}
+      <section className="wrap about-wrap ab-jobs" aria-label={t('about.sections.experience')}>
+        {current.length > 0 && (
+          <>
+            <h2 className="ab-label">{t('about.now')}</h2>
+            <ul className="ab-list">
+              {current.map((j) => (
+                <li className="ab-row is-current" key={j.company + j.year}>
+                  <span className="ab-company">{j.company}</span>
+                  <span className="ab-role">{j.role}</span>
+                  <span className="ab-year">{j.year}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        {previous.length > 0 && (
+          <>
+            <h2 className="ab-label">{t('about.before')}</h2>
+            <ul className="ab-list">
+              {previous.map((j) => (
+                <li className="ab-row" key={j.company + j.year}>
+                  <span className="ab-company">{j.company}</span>
+                  <span className="ab-role">{j.role}</span>
+                  <span className="ab-year">{j.year}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </section>
 
-      <section className="wrap about-section">
-        <h2>{t('about.sections.experience')}</h2>
-        <div className="timeline">
-          {data.experience.map((job, i) => (
-            <div className="timeline-row" key={i}>
-              <p className="timeline-date">{job.dates}</p>
-              <div className="timeline-body">
-                <p className="timeline-company">
-                  {job.company}
-                  {job.location && <span className="timeline-industry"> · {job.location}</span>}
+      {/* ── Фотосекции «01 / Я» ──────────────────────── */}
+      {sections.map((g, i) => (
+        <section className="wrap about-wrap ab-gallery" key={g.id}>
+          <h2 className="ab-gal-title">
+            <span>{String(i + 1).padStart(2, '0')}</span>
+            <i aria-hidden="true">/</i>
+            {g.title[lang] ?? g.title.ru}
+          </h2>
+          <div className={`ab-photos ab-photos-${g.shown.length}`}>
+            {g.shown.map((img, j) => (
+              <Photo key={j} img={img} lang={lang} slotLabel={t('about.photoSlot')} />
+            ))}
+          </div>
+        </section>
+      ))}
+
+      {/* ── Подробности: то, что обычно лежит в резюме ─ */}
+      <section className="wrap about-wrap ab-more" aria-label={t('about.more')}>
+        <h2 className="ab-label">{t('about.more')}</h2>
+
+        <details className="ab-acc">
+          <summary>{t('about.sections.experience')}</summary>
+          <div className="ab-acc-body">
+            {data.experience.map((job, i) => (
+              <div className="ab-job" key={i}>
+                <p className="ab-job-head">
+                  <b>{job.company}</b>
+                  <span>{job.role}{job.location ? ` · ${job.location}` : ''} · {job.dates}</span>
                 </p>
-                <p className="timeline-role">{job.role}</p>
                 {job.bullets.length > 0 && (
-                  <ul className="timeline-list">
-                    {job.bullets.map((b, j) => <li key={j}>{b}</li>)}
-                  </ul>
+                  <ul>{job.bullets.map((b, j) => <li key={j}>{b}</li>)}</ul>
                 )}
               </div>
-            </div>
-          ))}
-        </div>
-      </section>
+            ))}
+          </div>
+        </details>
 
-      <section className="wrap about-section">
-        <h2>{t('about.sections.skills')}</h2>
-        <div className="pill-cloud">
-          {data.skills.map((s) => (
-            <span className="skill-pill" key={s}>{s}</span>
-          ))}
-        </div>
-      </section>
+        <details className="ab-acc">
+          <summary>{t('about.sections.education')} · {t('about.sections.courses')}</summary>
+          <div className="ab-acc-body">
+            {[...data.education.map((e) => ({ dates: e.dates, a: e.school, b: e.program })),
+              ...data.courses.map((c) => ({ dates: c.dates, a: c.program, b: c.school }))].map((r, i) => (
+              <p className="ab-edu" key={i}>
+                <span>{r.dates}</span>
+                <b>{r.a}</b>
+                <em>{r.b}</em>
+              </p>
+            ))}
+          </div>
+        </details>
 
-      <section className="wrap about-section">
-        <h2>{t('about.sections.education')}</h2>
-        <div className="timeline">
-          {data.education.map((ed, i) => (
-            <div className="timeline-row" key={i}>
-              <p className="timeline-date">{ed.dates}</p>
-              <div className="timeline-body">
-                <p className="timeline-company">{ed.school}</p>
-                <p className="timeline-role">{ed.program}</p>
-              </div>
+        <details className="ab-acc">
+          <summary>{t('about.sections.skills')} · {t('about.sections.tools')}</summary>
+          <div className="ab-acc-body">
+            <div className="pill-cloud">
+              {data.skills.map((s) => <span className="skill-pill" key={s}>{s}</span>)}
             </div>
-          ))}
-        </div>
-      </section>
+            <div className="ab-tools">
+              {tools.map((tool) => (
+                <span className="ab-tool" key={tool.name}>
+                  <img src={`/${tool.icon}`} alt="" aria-hidden="true" />
+                  {tool.name}
+                </span>
+              ))}
+            </div>
+          </div>
+        </details>
 
-      <section className="wrap about-section">
-        <h2>{t('about.sections.courses')}</h2>
-        <div className="timeline">
-          {data.courses.map((c, i) => (
-            <div className="timeline-row" key={i}>
-              <p className="timeline-date">{c.dates}</p>
-              <div className="timeline-body">
-                <p className="timeline-company">{c.program}</p>
-                <p className="timeline-role">{c.school}</p>
-              </div>
+        <details className="ab-acc">
+          <summary>{t('about.sections.languages')}</summary>
+          <div className="ab-acc-body">
+            <div className="pill-cloud">
+              {data.languages.map((l) => (
+                <span className="skill-pill" key={l.name}>{l.name} <span className="chip-level">{l.level}</span></span>
+              ))}
             </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="wrap about-section">
-        <h2>{t('about.sections.tools')}</h2>
-        <div className="chip-grid">
-          {tools.map((tool) => (
-            <div className="chip-card" key={tool.name}>
-              <img className="chip-icon" src={tool.icon} alt="" aria-hidden="true" />
-              {tool.name}
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="wrap about-section">
-        <h2>{t('about.sections.languages')}</h2>
-        <div className="chip-grid">
-          {data.languages.map((l) => (
-            <div className="chip-card" key={l.name}>
-              {l.name} <span className="chip-level"> {l.level}</span>
-            </div>
-          ))}
-        </div>
+          </div>
+        </details>
       </section>
     </article>
   )

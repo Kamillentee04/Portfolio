@@ -76,15 +76,14 @@
 
 /* ── Блог: фильтры ─────────────────────────────────────────── */
 .fun-blog {
-  border-top: 1px solid var(--line);
-  padding-top: var(--s-7);
+  padding-top: clamp(40px, 6vw, 72px);
 }
 
 .fun-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: var(--s-2) var(--s-3);
-  margin-bottom: var(--s-4);
+  margin-bottom: var(--s-6);
 }
 
 .fun-tab {
